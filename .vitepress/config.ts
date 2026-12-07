@@ -1,215 +1,101 @@
 import { defineConfig } from "vitepress";
+import UnoCSS from "unocss/vite";
+import { transformerTwoslash } from "@shikijs/vitepress-twoslash";
+
+// Zenith 特性开关（支持页面 Frontmatter 覆写）
+const zenithConfig = {
+  i18n: false,
+  versionSwitcher: false,
+  helpful: false,
+  zenModeToggle: false,
+  contributors: false,
+  themePicker: false,
+  banner: false,
+  pwaStatus: false,
+  blog: false,
+  commandPalette: true,
+  mediumZoom: true,
+  readingMetrics: true,
+  readingProgressBar: true,
+  linkPreview: true,
+  keyboardShortcuts: true,
+  codeFolding: true,
+  zenMode: true,
+};
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   base: "/",
   lang: "zh-CN",
   title: "CheeKhan",
-  description: "cheekhan,占卜",
+  description: "CheeKhan 知识库：国学、会计管理、省事考试与自传",
   themeConfig: {
+    // Zenith 主题特性开关
+    zenith: zenithConfig,
     // 导航栏
     logo: "/icon.jpg",
     nav: [
-      { text: "会计", link: "/会计" },
-      { text: "数学", link: "/数学" },
-      { text: "计算机", link: "/计算机" },
-      { text: "大六壬", link: "/大六壬/01-古代哲学范畴/世界观" },
-      { text: "英语", link: "英语" },
-      { text: "上岸", link: "/上岸/" },
+      { text: "国学", link: "/国学/01-传统哲学/01.世界观" },
+      { text: "会计管理", link: "/会计管理/01-会计初级实务/01.实务基础" },
+      { text: "省事考试", link: "/省事考试/01-行测/01.言语理解" },
+      { text: "自传", link: "/自传/01.出生" },
     ],
     sidebar: {
-      "/会计/": [
+      "/国学/": [
         {
-          text: "会计学",
+          text: "传统哲学",
           items: [
-            { text: "概述", link: "/会计/" },
-            { text: "初级会计实务", link: "/会计/初级会计实务" },
+            { text: "哲学背景教材", link: "/国学/01-传统哲学/01.世界观" },
+            { text: "干支运算教材", link: "/国学/01-传统哲学/02.天干地支" },
           ],
         },
       ],
-      "/数学/": [],
-      "/计算机/": [],
-      "/大六壬/": [
+      "/会计管理/": [
         {
-          text: "国学前说",
+          text: "初级会计实务",
           items: [
-            {
-              text: "对宇宙的认识",
-              link: "/大六壬/00-国学前说/对宇宙的认识",
-            },
+            { text: "实务基础", link: "/会计管理/01-会计初级实务/01.实务基础" },
+            { text: "资产类科目", link: "/会计管理/01-会计初级实务/02.资产类科目" },
+            { text: "成本类科目", link: "/会计管理/01-会计初级实务/03.成本类科目" },
+            { text: "损益类科目", link: "/会计管理/01-会计初级实务/04.损益类科目" },
+            { text: "负债类科目", link: "/会计管理/01-会计初级实务/05.负债类科目" },
+            { text: "所有者权益类科目", link: "/会计管理/01-会计初级实务/06.所有者权益类科目" },
           ],
         },
         {
-          text: "古代哲学范畴",
+          text: "初级会计经济法",
           items: [
-            {
-              text: "世界观",
-              link: "/大六壬/01-古代哲学范畴/世界观",
-            },
-            {
-              text: "体用",
-              link: "/大六壬/01-古代哲学范畴/体用",
-            },
-            {
-              text: "三才",
-              link: "/大六壬/01-古代哲学范畴/三才",
-            },
+            { text: "经济法基础", link: "/会计管理/02-会计初级经济法/01.经济法基础" },
           ],
         },
         {
-          text: "卜的基础",
+          text: "ERP",
           items: [
-            {
-              text: "参天量地的工具",
-              link: "/大六壬/02-卜的基础/参天量地的工具",
-            },
-            {
-              text: "地支学的运算",
-              link: "/大六壬/02-卜的基础/地支学的运算",
-            },
-            {
-              text: "气的流转",
-              link: "/大六壬/02-卜的基础/气的流转",
-            },
-          ],
-        },
-        {
-          text: "大六壬初级",
-          items: [
-            {
-              text: "起课",
-              link: "/大六壬/03-大六壬基础/01-起课",
-            },
-            {
-              text: "九宗门概述",
-              link: "/大六壬/03-大六壬基础/02-九宗门概述",
-            },
-            {
-              text: "起课参考",
-              link: "/大六壬/03-大六壬基础/03-起课参考",
-            },
-            {
-              text: "十二天神",
-              collapsed: true,
-              // link: "/大六壬/03-大六壬基础/04- 十二天神"
-              items: [
-                { text: "亥", link: "/大六壬/03-大六壬基础/04-01-亥" },
-                { text: "戌", link: "/大六壬/03-大六壬基础/04-02-戌" },
-                { text: "酉", link: "/大六壬/03-大六壬基础/04-03-酉" },
-                { text: "申", link: "/大六壬/03-大六壬基础/04-04-申" },
-                { text: "未", link: "/大六壬/03-大六壬基础/04-05-未" },
-                { text: "午", link: "/大六壬/03-大六壬基础/04-06-午" },
-                { text: "巳", link: "/大六壬/03-大六壬基础/04-07-巳" },
-                { text: "辰", link: "/大六壬/03-大六壬基础/04-08-辰" },
-                { text: "卯", link: "/大六壬/03-大六壬基础/04-09-卯" },
-                { text: "寅", link: "/大六壬/03-大六壬基础/04-10-寅" },
-                { text: "丑", link: "/大六壬/03-大六壬基础/04-11-丑" },
-                { text: "子", link: "/大六壬/03-大六壬基础/04-12-子" },
-              ],
-            },
-            {
-              text: "十二天将",
-              collapsed: true,
-              // link: "/大六壬/03-大六壬基础/05- 十二天将"
-              items: [
-                { text: "贵人", link: "/大六壬/03-大六壬基础/05-01-贵人" },
-                { text: "螣蛇", link: "/大六壬/03-大六壬基础/05-02-螣蛇" },
-                { text: "朱雀", link: "/大六壬/03-大六壬基础/05-03-朱雀" },
-                { text: "六合", link: "/大六壬/03-大六壬基础/05-04-六合" },
-                { text: "勾陈", link: "/大六壬/03-大六壬基础/05-05-勾陈" },
-                { text: "青龙", link: "/大六壬/03-大六壬基础/05-06-青龙" },
-                { text: "天空", link: "/大六壬/03-大六壬基础/05-07-天空" },
-                { text: "白虎", link: "/大六壬/03-大六壬基础/05-08-白虎" },
-                { text: "太常", link: "/大六壬/03-大六壬基础/05-09-太常" },
-                { text: "玄武", link: "/大六壬/03-大六壬基础/05-10-玄武" },
-                { text: "太阴", link: "/大六壬/03-大六壬基础/05-11-太阴" },
-                { text: "天后", link: "/大六壬/03-大六壬基础/05-12-天后" },
-              ],
-            },
-            {
-              text: "神煞",
-              link: "/大六壬/03-大六壬基础/06-神煞",
-            },
-            {
-              text: "十二长生",
-              link: "/大六壬/03-大六壬基础/07-十二长生",
-            },
-          ],
-        },
-        {
-          text: "壬归精粹",
-          items: [
-            {
-              text: "四课",
-              link: "/大六壬/04-壬归/01-四课",
-            },
-            {
-              text: "发用",
-              link: "/大六壬/04-壬归/02-发用",
-            },
-            {
-              text: "三传",
-              link: "/大六壬/04-壬归/03-三传",
-            },
-            {
-              text: "天官",
-              link: "/大六壬/04-壬归/04-天官",
-            },
-            {
-              text: "八煞",
-              link: "/大六壬/04-壬归/05-八煞",
-            },
-            {
-              text: "求财占",
-              link: "/大六壬/04-壬归/06-求财占",
-            },
-            {
-              text: "谋望占",
-              link: "/大六壬/04-壬归/07-谋望占",
-            },
+            { text: "ERP调研", link: "/会计管理/03-ERP/01.ERP调研" },
           ],
         },
       ],
-      "/英语/": [],
-      "/上岸/": [
+      "/省事考试/": [
         {
-          text: "考公总览",
+          text: "行测",
           items: [
-            { text: "上岸路线", link: "/上岸/" },
-            { text: "行测总览", link: "/上岸/行测" },
+            { text: "言语理解", link: "/省事考试/01-行测/01.言语理解" },
+            { text: "资料分析", link: "/省事考试/01-行测/02.资料分析" },
+            { text: "判断推理", link: "/省事考试/01-行测/03.判断推理" },
+            { text: "政治理论", link: "/省事考试/01-行测/04.政治理论" },
           ],
         },
+      ],
+      "/自传/": [
         {
-          text: "言语理解",
-          items: [{ text: "概述", link: "/上岸/言语理解/" }],
-        },
-        {
-          text: "资料分析",
-          items: [{ text: "概述", link: "/上岸/资料分析/" }],
-        },
-        {
-          text: "判断推理",
-          items: [{ text: "概述", link: "/上岸/判断推理/" }],
-        },
-        {
-          text: "政治形势",
-          items: [{ text: "概述", link: "/上岸/政治形势/" }],
-        },
-        {
-          text: "写作",
-          items: [{ text: "概述", link: "/上岸/写作/" }],
-        },
-        {
-          text: "词语积累",
-          items: [{ text: "概述", link: "/上岸/词语积累/" }],
-        },
-        {
-          text: "面试",
-          items: [{ text: "面试", link: "/上岸/面试" }],
+          text: "自传",
+          items: [
+            { text: "出生", link: "/自传/01.出生" },
+            { text: "童年", link: "/自传/02.童年" },
+          ],
         },
       ],
     },
-    // ],
     // 右侧目录显示层级：h2 ~ h3
     outline: {
       level: [2, 3],
@@ -230,6 +116,117 @@ export default defineConfig({
     },
     search: {
       provider: "local",
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: {
+                buttonText: "搜索文档",
+                buttonAriaLabel: "搜索文档",
+              },
+              modal: {
+                displayDetails: "显示详细列表",
+                resetButtonTitle: "重置搜索",
+                backButtonTitle: "关闭搜索",
+                noResultsText: "无法找到相关结果",
+                footer: {
+                  selectText: "选择",
+                  selectKeyAriaLabel: "回车键",
+                  navigateText: "切换",
+                  navigateUpKeyAriaLabel: "向上箭头",
+                  navigateDownKeyAriaLabel: "向下箭头",
+                  closeText: "关闭",
+                  closeKeyAriaLabel: "退出键",
+                },
+              },
+            },
+          },
+        },
+        miniSearch: {
+          options: {
+            // 中文使用 Intl.Segmenter 分词，西文按标点拆分
+            tokenize(text) {
+              if (typeof text !== "string") return [];
+              if (/[\u4e00-\u9fa5]/.test(text) && typeof Intl !== "undefined" && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
+                const tokens: string[] = [];
+                for (const { segment } of segmenter.segment(text)) {
+                  const s = segment.trim();
+                  if (s) tokens.push(s.toLowerCase());
+                }
+                return tokens;
+              }
+              return text
+                .toLowerCase()
+                .split(/[\s,./\\;:'"[\]{}|`~!@#$%^&*()_+\-=?<>]+/)
+                .filter(Boolean);
+            },
+          },
+          searchOptions: {
+            fuzzy: 0.2,
+            prefix: true,
+            boost: { title: 4, text: 2, titles: 1 },
+          },
+        },
+      },
     },
+  },
+  markdown: {
+    math: true,
+    lineNumbers: true,
+    codeTransformers: [transformerTwoslash()],
+    config(md) {
+      const defaultFence = md.renderer.rules.fence!;
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx];
+        const lang = token.info.trim().split(/\s+/)[0];
+        if (lang === "mermaid") {
+          const key = `mermaid-${idx}`;
+          const code = encodeURIComponent(token.content);
+          return `<Mermaid id="${key}" code="${code}" />\n`;
+        }
+        if (lang === "markmap") {
+          const key = `markmap-${idx}`;
+          const code = encodeURIComponent(token.content);
+          return `<Markmap id="${key}" code="${code}" />\n`;
+        }
+        const rendered = defaultFence(tokens, idx, options, env, self);
+
+        // 修正 VitePress 内置行号插件与 Twoslash 混用时行号提前截断的问题
+        const wrapperIdx = rendered.indexOf('<div class="line-numbers-wrapper"');
+        if (wrapperIdx !== -1) {
+          const matchStartLineNumber = token.info.match(/=(\d+)/);
+          const startLineNumber = matchStartLineNumber ? parseInt(matchStartLineNumber[1], 10) : 1;
+          const codeBeforeWrapper = rendered.slice(0, wrapperIdx);
+          const cleanCode = codeBeforeWrapper
+            .replace(/<template\s+(?:v-slot:popper|#popper)[\s\S]*?<\/template>/g, "")
+            .replace(/<span\s+class="[^"]*twoslash-floating[^"]*"[\s\S]*?<\/span>\s*<\/span>\s*<\/span>/g, "");
+          const lineMatches = cleanCode.match(/class="line(?:\s+[^"]*)?"/g);
+          const rawLines = token.content.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n").length;
+          const lineCount = lineMatches ? lineMatches.length : rawLines;
+          const lineNumbersCode = Array.from(
+            { length: lineCount },
+            (_, i) => `<span class="line-number">${i + startLineNumber}</span><br>`
+          ).join("");
+          return rendered.replace(
+            /<div class="line-numbers-wrapper"[^>]*>[\s\S]*?<\/div>/,
+            `<div class="line-numbers-wrapper" aria-hidden="true">${lineNumbersCode}</div>`
+          );
+        }
+
+        return rendered;
+      };
+    },
+  },
+  head: [
+    // 防止强调色盘刷新时闪烁
+    [
+      "script",
+      {},
+      `(function(){try{var p=localStorage.getItem('zenith-theme-palette');if(p&&p!=='indigo'){document.documentElement.dataset.themePalette=p;}}catch(e){}})();`,
+    ],
+  ],
+  vite: {
+    plugins: [UnoCSS()],
   },
 });
